@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Jogo de festa no navegador: um agente infiltrado cumpre missões no meio da festa e um sniper tem um único tiro para descobrir quem é. Entre na sala pelo link, sem instalar nada.">
+<meta name="theme-color" content="#0c0f14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mira na Cobertura">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Mira na Cobertura: quem é o agente infiltrado?">
+<meta property="og:description" content="Jogo de festa no navegador: um agente infiltrado cumpre missões no meio da festa e um sniper tem um único tiro para descobrir quem é. Entre na sala pelo link, sem instalar nada.">
+<meta property="og:url" content="https://gbmlima-bot.github.io/spy/">
+<meta property="og:image" content="https://gbmlima-bot.github.io/spy/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A festa na cobertura vista do prédio do sniper">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gbmlima-bot.github.io/spy/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%23d9a441%22 stroke-width=%223%22/%3E%3Cpath d=%22M16 2v9M16 21v9M2 16h9M21 16h9%22 stroke=%22%23d9a441%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%222.5%22 fill=%22%23ff4134%22/%3E%3C/svg%3E">
+<title>Mira na Cobertura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/estilo.eacb8c558e0cc062.css" integrity="sha256-6suMVY4MwGKf/LFdLjjxX/7ZlTWQRSk1WXwizeQlLQc=">
+
+<canvas id="c" tabindex="0" aria-label="Cena da festa na cobertura"></canvas>
+<div id="loading">Montando a festa…</div>
+<div id="scope" hidden>
+  <svg viewBox="-100 -100 200 200" aria-hidden="true">
+    <circle r="99" fill="none" stroke="#000" stroke-width="2"/>
+    <line x1="-100" y1="0" x2="-8" y2="0" stroke="#111" stroke-width="1.2"/>
+    <line x1="8" y1="0" x2="100" y2="0" stroke="#111" stroke-width="1.2"/>
+    <line x1="0" y1="-100" x2="0" y2="-8" stroke="#111" stroke-width="1.2"/>
+    <line x1="0" y1="8" x2="0" y2="100" stroke="#111" stroke-width="1.2"/>
+    <line x1="-100" y1="0" x2="-55" y2="0" stroke="#111" stroke-width="3.5"/>
+    <line x1="55" y1="0" x2="100" y2="0" stroke="#111" stroke-width="3.5"/>
+    <line x1="0" y1="55" x2="0" y2="100" stroke="#111" stroke-width="3.5"/>
+    <g stroke="#111" stroke-width="1"><line x1="-30" y1="-3" x2="-30" y2="3"/><line x1="-20" y1="-3" x2="-20" y2="3"/><line x1="20" y1="-3" x2="20" y2="3"/><line x1="30" y1="-3" x2="30" y2="3"/><line x1="-3" y1="20" x2="3" y2="20"/><line x1="-3" y1="30" x2="3" y2="30"/></g>
+    <circle r="1.4" fill="#ff4134"/>
+  </svg>
+  <div id="zoomTag">6×</div>
+  <div id="scopeInfo"><span id="siRange">— m</span><span id="siTarget"></span><span id="siWind"></span></div>
+  <canvas id="lensFx"></canvas>
+  <div id="scopeVerdict" hidden></div>
+  <div id="breath"><i></i></div><div id="breathTag">RESPIRAÇÃO</div>
+</div>
+<div id="labels"></div>
+
+<section id="menu" class="card" hidden>
+  <div id="langs" role="group" aria-label="Idioma"><button data-lang="pt">PT</button><button data-lang="en">EN</button></div>
+  <div class="eyebrow">Festa na cobertura · 1 sniper contra a multidão</div>
+  <h1 translate="no">Mira na <span>Cobertura</span></h1>
+  <p class="muted">Um agente infiltrado precisa cumprir 4 missões no meio da festa. Do prédio vizinho, o sniper tem um único tiro para descobrir quem é.</p>
+  <div id="invite" class="invite" hidden><div class="eyebrow">Você foi convidado</div><p>Sala <b id="inviteCode">----</b>. Escreva seu nome e entre.</p></div>
+  <label for="nome">Seu nome
+    <input id="nome" maxlength="16" autocomplete="off" placeholder="Ex.: Gabriel">
+  </label>
+  <div class="rule"></div>
+  <div id="multiBox" class="row" style="display:grid;gap:8px">
+    <button id="btnInvite" class="primary" hidden>Entrar na sala</button>
+    <button id="btnCreate" class="primary">Criar sala</button>
+    <div class="split">
+      <input id="codeIn" maxlength="4" placeholder="Código da sala" autocomplete="off" aria-label="Código da sala">
+      <button id="btnJoin">Entrar</button>
+    </div>
+  </div>
+  <p id="multiOff" class="note" hidden>O modo multijogador não está disponível nesta visualização. Os treinos abaixo funcionam normalmente.</p>
+  <label for="mapSel">Cenário
+    <select id="mapSel"></select>
+  </label>
+  <div class="rule"></div>
+  <div class="eyebrow">Treino solo</div>
+  <div class="row">
+    <button id="btnSoloS">Ser o sniper</button>
+    <button id="btnSoloA">Ser o agente</button>
+  </div>
+  <p class="note">5 jogadores por sala é o ideal (de 2 a 8). Cada rodada dura 5 minutos e o sniper muda a cada rodada.</p>
+</section>
+
+<section id="lobby" class="card" hidden>
+  <div class="eyebrow">Sala</div>
+  <div class="code" id="lobbyCode">----</div>
+  <p class="note" id="lobbyHint">Passe esse código para seus amigos. Eles precisam ter acesso a esta página.</p>
+  <div class="row" id="shareRow" hidden>
+    <button id="btnShare">Chamar amigos</button>
+    <button id="btnCopy">Copiar link</button>
+  </div>
+  <ul id="players"></ul>
+  <label for="mapSelLobby" id="mapRow" hidden>Cenário da próxima rodada
+    <select id="mapSelLobby"></select>
+  </label>
+  <label for="ruleSel" id="ruleRow" hidden>Regras
+    <select id="ruleSel"><option value="s">Surpresa: metade das rodadas sorteia uma regra</option><option value="0">Clássica</option><option value="apagao">Apagão</option><option value="duas">Duas balas e 3 minutos</option><option value="dupla">Missão em dupla</option></select>
+  </label>
+  <p id="lobbyMsg" class="note"></p>
+  <div class="row">
+    <button id="btnStart" class="primary">Começar rodada</button>
+    <button id="btnLeave">Sair</button>
+  </div>
+</section>
+
+<details id="qualityControl" class="card" style="position:fixed;right:8px;top:8px;z-index:20;padding:6px;font-size:12px;max-width:140px"><summary style="min-height:32px;display:flex;align-items:center;cursor:pointer">Qualidade</summary>
+<select id="qualitySel" aria-label="Qualidade"><option value="auto">Automática</option><option value="high">Alta</option><option value="balanced">Equilibrada</option><option value="low">Leve</option></select></details>
+<div id="blackout"></div>
+<div id="hud" class="layer" hidden>
+  <div id="topbar" class="card"><span class="eyebrow" id="roundTag">Rodada 1</span><span id="timer">5:00</span></div>
+  <aside id="roleCard" class="card"></aside>
+  <div id="prompt" class="card" hidden><div id="promptText"></div><div id="mini" hidden></div><div class="bar"><i id="promptBar"></i></div></div>
+  <div id="hints" class="card"></div>
+  <div id="touch">
+    <button id="actBtn" hidden>Interagir</button>
+    <button id="lureBtn" hidden>Despiste</button>
+    <button id="scopeBtn" hidden>Luneta</button>
+    <button id="zoomBtn" hidden>Zoom</button>
+    <button id="markBtn" hidden>Marcar</button>
+    <button id="breathBtn" hidden>Prender ar</button>
+    <button id="shootBtn" hidden>Atirar</button>
+  </div>
+</div>
+
+<section id="brief" class="card center" hidden></section>
+<section id="reveal" class="card center" hidden>
+  <div class="eyebrow" id="revealEyebrow">Fim da rodada</div>
+  <h2 id="revealTitle">Convidados venceram</h2>
+  <p id="revealWhy"></p>
+  <p id="revealAgent" class="muted"></p>
+  <ul id="scores"></ul>
+  <div class="row">
+    <button id="btnNext" class="primary">Próxima rodada</button>
+    <button id="btnMenu">Voltar ao menu</button>
+  </div>
+</section>
+<div id="toasts" aria-live="polite"></div>
+<div id="coach" class="card" hidden aria-live="polite"><span id="coachN"></span><span id="coachText"></span><button id="coachSkip">Pular</button></div>
+<div id="flash"></div>
+
+<script>window.MIRA_WEB=true;window.MIRA_MANIFEST={"version":"fec1368193771b9c","scenarios":[{"id":"veneza","nome":"Baile de Máscaras","lugar":"Palazzo no Grande Canal, Veneza"},{"id":"iate","nome":"Pôr do Sol no Iate","lugar":"Superiate Luna d'Oro, Port Hercule, Mônaco"},{"id":"toscana","nome":"Casamento na Toscana","lugar":"Villa entre vinhedos, Chianti, Toscana"},{"id":"museu","nome":"Gala no Museu","lugar":"Salão dos Gigantes, Museu de História Natural"},{"id":"kyoto","nome":"Festival de Lanternas","lugar":"Rua do templo em Higashiyama, Kyoto"},{"id":"carnaval","nome":"Bloco em Santa Teresa","lugar":"Ladeira do bonde, Santa Teresa, Rio de Janeiro"},{"id":"alpes","nome":"Chalé nos Alpes","lugar":"Chalet Edelweiss, St. Moritz, Suíça"},{"id":"paris","nome":"Desfile em Paris","lugar":"Cobertura haussmanniana no 8º arrondissement, Paris"},{"id":"marrakech","nome":"Noite no Riad","lugar":"Riad na medina de Marrakech"},{"id":"expresso","nome":"Expresso Oriente","lugar":"Gare do Oriente, plataforma 1"}],"maps":{"0":[{"url":"assets/mapa-0-detalhes.1c900687f753c9ce.js","integrity":"sha256-HJAGh/dTyc7EFgL/GiqrBT8+BAKr01u0R3JbE6IdWy0="},{"url":"assets/mapa-0.3d1a199af78f0759.js","integrity":"sha256-PRoZmvePB1ld+yJVRi6ScNUyRUUgwzwj6xfapVkWdp4="}],"1":[{"url":"assets/mapa-1.3544af0b436af27e.js","integrity":"sha256-NUSvC0Nq8n7WiUJ/+oJPCtM8dTu1pqSIbAcRc+A5Wmg="}],"2":[{"url":"assets/mapa-2.56daf91eda9f58d6.js","integrity":"sha256-Vtr5HtqfWNZlZnQyCeM3JLJMNYS/ODJwEfhsSbXC6PY="}],"3":[{"url":"assets/mapa-3.b57c86e5a63535ca.js","integrity":"sha256-tXyG5aY1NcqIbZuPMPZEY8ocBIkzpqDlqXX2tgb3qqI="}],"4":[{"url":"assets/mapa-4.4deb49c16e1cb914.js","integrity":"sha256-TetJwW4cuRQ48JoF6CWRcf8vn8ndqn49R/R721D/VQ8="}],"5":[{"url":"assets/mapa-5.a6c13ecd2c5591d6.js","integrity":"sha256-psE+zSxVkda3/g8eCRrvayOBZaJpyc+7f06idAexop4="}],"6":[{"url":"assets/mapa-6.682474e9b5665613.js","integrity":"sha256-aCR06bVmVhP/Z7bNNTytLYuHqliz+84gOuCDLkaPjJM="}],"7":[{"url":"assets/mapa-7.92b60954036c228d.js","integrity":"sha256-krYJVANsIo2+GheN4lCpiwOOYMnvXIqlPMV9if6PkSM="}],"8":[{"url":"assets/mapa-8.c6c76248d0fa9a2a.js","integrity":"sha256-xsdiSND6mioESPf7X+Jax4BCJaQagQ7te8FHxcASmnw="}],"9":[{"url":"assets/mapa-9.538a1aa42fa4f588.js","integrity":"sha256-U4oapC+k9YhchsQGT4AauDwi3RzADb5YimEgEFHHChY="}],"10":[{"url":"assets/mapa-10.db008695908a88a1.js","integrity":"sha256-2wCGlZCKiKHVZMA74GWHeI3AeqN7bjX49ZN6IBed1ZE="}]},"common":[{"url":"assets/animacoes.43afaa6cf62e3906.js","integrity":"sha256-Q6+qbPYuOQZhfoVHnbygw2Ulg/a6fIC3MGstSwOSEa8="}],"dependencies":[{"url":"assets/three.9274bbcec8d96168.js","integrity":"sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI="},{"url":"assets/CopyShader.6b5da4fe3b410286.js","integrity":"sha256-a12k/jtBAoaXRZCIX4L+SkRvJcco99bIiOKiozEzOUk="},{"url":"assets/FXAAShader.0ea1d37b0b4568fd.js","integrity":"sha256-DqHTewtFaP0mqthumr1cb8dwIcBKfP9TJlF66BnJbkE="},{"url":"assets/LuminosityHighPassShader.00ed0682e61ca207.js","integrity":"sha256-AO0GguYcogfZxiKYJpRy1tTu3Z0zUoQA58vGM9qFRNo="},{"url":"assets/EffectComposer.4fc320fa31858477.js","integrity":"sha256-T8Mg+jGFhHeXMyvCsBJbGjm5z1/EFwovGAz6VPsFeis="},{"url":"assets/RenderPass.57a549b2d6a947cd.js","integrity":"sha256-V6VJstapR83fA4WoBNxww7LRVWY9kI6Z411CJ0s4eL4="},{"url":"assets/ShaderPass.2e64890b8e4c4daf.js","integrity":"sha256-LmSJC45MTa/P15bVyEh38q02oQHIMmMhHFAOxA6vEkA="},{"url":"assets/UnrealBloomPass.1ed342b273e9b077.js","integrity":"sha256-HtNCsnPpsHej6S5cruzUUEPwMHEwbGllZNW1PwVi3O0="},{"url":"assets/RoomEnvironment.94fd17363598048c.js","integrity":"sha256-lP0XNjWYBIyz+vOz19Zj5WHovJKbAWJxbzNCSvMGla0="},{"url":"assets/rede-ws.d3ee901e9ae0844e.js","integrity":"sha256-0+6QHprghE6Yh25mI8dNyEB1wPMBPChd2cJZDs5rZ4A="},{"url":"assets/peerjs.ad5d8870d1e38991.js","integrity":"sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U="},{"url":"assets/rede.78bd30fe7ca27a53.js","integrity":"sha256-eL0w/nyielPggt3Zdyz2x+XkcjGTRvkyAMNvJQpj3Dc="},{"url":"assets/kit.7fee4ab7a4bfd756.js","integrity":"sha256-f+5Kt6S/11ZJ89hlnomvceCJH+oGY+tn3JjmdbGfR4Q="},{"url":"assets/personagens.a62cfb32b13d5e22.js","integrity":"sha256-piz7MrE9XiKeutGDU36kwQ3HZDzyaaKhhCE4RdceYow="},{"url":"assets/qualidade.e44458681dba8a65.js","integrity":"sha256-5ERYaB26imVRuF2jhAwi4e1RSLKsYcsdj5jeIIvtdhQ="}],"locale":{"url":"assets/idioma.8ee60558b417f99e.js","integrity":"sha256-juYFWLQX+Z7DFijl44wOeG6NxVC8lA9fNsq0wO0SiBc="},"loader":{"url":"assets/carregar.efcd434c8e8a0336.js","integrity":"sha256-781DTI6KAzYcKPHlyfucIXne5A9tFxEpY4g+o6uiApQ="},"game":{"url":"assets/jogo.9d5a62b7d634d438.js","integrity":"sha256-nVpit9Y01Dg1WRext5wHpHqwpvv+VaRXUywnxB7KflI="},"css":{"url":"assets/estilo.eacb8c558e0cc062.css","integrity":"sha256-6suMVY4MwGKf/LFdLjjxX/7ZlTWQRSk1WXwizeQlLQc="},"relay":{"site":"https://gbmlima-bot.github.io/spy/","url":"wss://spy-game-lobby.onrender.com/relay"},"files":["three.9274bbcec8d96168.js","CopyShader.6b5da4fe3b410286.js","FXAAShader.0ea1d37b0b4568fd.js","LuminosityHighPassShader.00ed0682e61ca207.js","EffectComposer.4fc320fa31858477.js","RenderPass.57a549b2d6a947cd.js","ShaderPass.2e64890b8e4c4daf.js","UnrealBloomPass.1ed342b273e9b077.js","RoomEnvironment.94fd17363598048c.js","rede-ws.d3ee901e9ae0844e.js","peerjs.ad5d8870d1e38991.js","rede.78bd30fe7ca27a53.js","kit.7fee4ab7a4bfd756.js","personagens.a62cfb32b13d5e22.js","qualidade.e44458681dba8a65.js","mapa-0-detalhes.1c900687f753c9ce.js","mapa-0.3d1a199af78f0759.js","mapa-1.3544af0b436af27e.js","mapa-2.56daf91eda9f58d6.js","mapa-3.b57c86e5a63535ca.js","mapa-4.4deb49c16e1cb914.js","mapa-5.a6c13ecd2c5591d6.js","mapa-6.682474e9b5665613.js","mapa-7.92b60954036c228d.js","mapa-8.c6c76248d0fa9a2a.js","mapa-9.538a1aa42fa4f588.js","mapa-10.db008695908a88a1.js","idioma.8ee60558b417f99e.js","carregar.efcd434c8e8a0336.js","animacoes.43afaa6cf62e3906.js","jogo.9d5a62b7d634d438.js","fundo-menu.aa0dcc72b76355c6.jpg","estilo.eacb8c558e0cc062.css","three-LICENSE.7dddf7c5b8fd10ee.txt","peerjs-LICENSE.9407807dba7f47a7.txt"]};</script><script defer src="assets/idioma.8ee60558b417f99e.js" integrity="sha256-juYFWLQX+Z7DFijl44wOeG6NxVC8lA9fNsq0wO0SiBc=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/carregar.efcd434c8e8a0336.js" integrity="sha256-781DTI6KAzYcKPHlyfucIXne5A9tFxEpY4g+o6uiApQ=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/three.9274bbcec8d96168.js" integrity="sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/CopyShader.6b5da4fe3b410286.js" integrity="sha256-a12k/jtBAoaXRZCIX4L+SkRvJcco99bIiOKiozEzOUk=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/FXAAShader.0ea1d37b0b4568fd.js" integrity="sha256-DqHTewtFaP0mqthumr1cb8dwIcBKfP9TJlF66BnJbkE=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/LuminosityHighPassShader.00ed0682e61ca207.js" integrity="sha256-AO0GguYcogfZxiKYJpRy1tTu3Z0zUoQA58vGM9qFRNo=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/EffectComposer.4fc320fa31858477.js" integrity="sha256-T8Mg+jGFhHeXMyvCsBJbGjm5z1/EFwovGAz6VPsFeis=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/RenderPass.57a549b2d6a947cd.js" integrity="sha256-V6VJstapR83fA4WoBNxww7LRVWY9kI6Z411CJ0s4eL4=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/ShaderPass.2e64890b8e4c4daf.js" integrity="sha256-LmSJC45MTa/P15bVyEh38q02oQHIMmMhHFAOxA6vEkA=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/UnrealBloomPass.1ed342b273e9b077.js" integrity="sha256-HtNCsnPpsHej6S5cruzUUEPwMHEwbGllZNW1PwVi3O0=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/RoomEnvironment.94fd17363598048c.js" integrity="sha256-lP0XNjWYBIyz+vOz19Zj5WHovJKbAWJxbzNCSvMGla0=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/rede-ws.d3ee901e9ae0844e.js" integrity="sha256-0+6QHprghE6Yh25mI8dNyEB1wPMBPChd2cJZDs5rZ4A=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/peerjs.ad5d8870d1e38991.js" integrity="sha256-rV2IcNHjiZFPnLqNNb4xPEMnxp7goiHkgum/diETb+U=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/rede.78bd30fe7ca27a53.js" integrity="sha256-eL0w/nyielPggt3Zdyz2x+XkcjGTRvkyAMNvJQpj3Dc=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/kit.7fee4ab7a4bfd756.js" integrity="sha256-f+5Kt6S/11ZJ89hlnomvceCJH+oGY+tn3JjmdbGfR4Q=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/personagens.a62cfb32b13d5e22.js" integrity="sha256-piz7MrE9XiKeutGDU36kwQ3HZDzyaaKhhCE4RdceYow=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/qualidade.e44458681dba8a65.js" integrity="sha256-5ERYaB26imVRuF2jhAwi4e1RSLKsYcsdj5jeIIvtdhQ=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+<script defer src="assets/jogo.9d5a62b7d634d438.js" integrity="sha256-nVpit9Y01Dg1WRext5wHpHqwpvv+VaRXUywnxB7KflI=" onerror="window.MIRA_ASSET_ERROR?.('Asset load error')"></script>
+</html>
