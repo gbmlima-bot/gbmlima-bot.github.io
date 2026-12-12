@@ -1,5 +1,5 @@
 {
-  "version": "fec1368193771b9c",
+  "version": "b53bebce5bed1b24",
   "scenarios": [
     {
       "id": "veneza",
@@ -59,68 +59,68 @@
         "integrity": "sha256-HJAGh/dTyc7EFgL/GiqrBT8+BAKr01u0R3JbE6IdWy0="
       },
       {
-        "url": "assets/mapa-0.3d1a199af78f0759.js",
-        "integrity": "sha256-PRoZmvePB1ld+yJVRi6ScNUyRUUgwzwj6xfapVkWdp4="
+        "url": "assets/mapa-0.835194d57cf1607f.js",
+        "integrity": "sha256-g1GU1XzxYH8rO9tD/xfdd61aNNVUfxe0V1sBy/ZYGpg="
       }
     ],
     "1": [
       {
-        "url": "assets/mapa-1.3544af0b436af27e.js",
-        "integrity": "sha256-NUSvC0Nq8n7WiUJ/+oJPCtM8dTu1pqSIbAcRc+A5Wmg="
+        "url": "assets/mapa-1.eb5e8aeaea4d11f8.js",
+        "integrity": "sha256-616K6upNEfgSD/iUCWvSxzM3Ouj0CgHIO3tcXYkyY1k="
       }
     ],
     "2": [
       {
-        "url": "assets/mapa-2.56daf91eda9f58d6.js",
-        "integrity": "sha256-Vtr5HtqfWNZlZnQyCeM3JLJMNYS/ODJwEfhsSbXC6PY="
+        "url": "assets/mapa-2.38b1ea7c2e1f5248.js",
+        "integrity": "sha256-OLHqfC4fUkiv6tF1h+yB4UC+3Qmc1rveHoB26cm4Mas="
       }
     ],
     "3": [
       {
-        "url": "assets/mapa-3.b57c86e5a63535ca.js",
-        "integrity": "sha256-tXyG5aY1NcqIbZuPMPZEY8ocBIkzpqDlqXX2tgb3qqI="
+        "url": "assets/mapa-3.3207cddc2a6623f0.js",
+        "integrity": "sha256-MgfN3CpmI/Bk+KlIEKpnWCAiAj5NYNEcpcIkCQ5xHuY="
       }
     ],
     "4": [
       {
-        "url": "assets/mapa-4.4deb49c16e1cb914.js",
-        "integrity": "sha256-TetJwW4cuRQ48JoF6CWRcf8vn8ndqn49R/R721D/VQ8="
+        "url": "assets/mapa-4.5d8f274f556933c6.js",
+        "integrity": "sha256-XY8nT1VpM8b3IA6supaXpjIIVYh3lC3guiHcOx3wIso="
       }
     ],
     "5": [
       {
-        "url": "assets/mapa-5.a6c13ecd2c5591d6.js",
-        "integrity": "sha256-psE+zSxVkda3/g8eCRrvayOBZaJpyc+7f06idAexop4="
+        "url": "assets/mapa-5.fd1d7d1f906bbd63.js",
+        "integrity": "sha256-/R19H5BrvWMZ2YUKnAr2tGcTGlFChx9skZPAu4VMQRE="
       }
     ],
     "6": [
       {
-        "url": "assets/mapa-6.682474e9b5665613.js",
-        "integrity": "sha256-aCR06bVmVhP/Z7bNNTytLYuHqliz+84gOuCDLkaPjJM="
+        "url": "assets/mapa-6.45ce5729d308d09c.js",
+        "integrity": "sha256-Rc5XKdMI0JzCqmC5Z90bR6oyklTp1tYpWdTLl9hu83w="
       }
     ],
     "7": [
       {
-        "url": "assets/mapa-7.92b60954036c228d.js",
-        "integrity": "sha256-krYJVANsIo2+GheN4lCpiwOOYMnvXIqlPMV9if6PkSM="
+        "url": "assets/mapa-7.8f8f42a502fcbe7a.js",
+        "integrity": "sha256-j49CpQL8vnqNR9QA3BuL4VFbsLSKQ2R4beW9+vOvqwM="
       }
     ],
     "8": [
       {
-        "url": "assets/mapa-8.c6c76248d0fa9a2a.js",
-        "integrity": "sha256-xsdiSND6mioESPf7X+Jax4BCJaQagQ7te8FHxcASmnw="
+        "url": "assets/mapa-8.29d3d064d9d89a80.js",
+        "integrity": "sha256-KdPQZNnYmoChSw1U43C9mx+7jm1h0k6s8th3Bs/mRoI="
       }
     ],
     "9": [
       {
-        "url": "assets/mapa-9.538a1aa42fa4f588.js",
-        "integrity": "sha256-U4oapC+k9YhchsQGT4AauDwi3RzADb5YimEgEFHHChY="
+        "url": "assets/mapa-9.743394e1dfb75350.js",
+        "integrity": "sha256-dDOU4d+3U1DwRkjo1GM4DLI6jwi8e1RrycF9BS+H7ik="
       }
     ],
     "10": [
       {
-        "url": "assets/mapa-10.db008695908a88a1.js",
-        "integrity": "sha256-2wCGlZCKiKHVZMA74GWHeI3AeqN7bjX49ZN6IBed1ZE="
+        "url": "assets/mapa-10.31bfa87a10a75fe4.js",
+        "integrity": "sha256-Mb+oehCnX+SbGecBapYd0LW4qhq7lCuUw/zaT2w6J9I="
       }
     ]
   },
@@ -180,12 +180,12 @@
       "integrity": "sha256-eL0w/nyielPggt3Zdyz2x+XkcjGTRvkyAMNvJQpj3Dc="
     },
     {
-      "url": "assets/kit.7fee4ab7a4bfd756.js",
-      "integrity": "sha256-f+5Kt6S/11ZJ89hlnomvceCJH+oGY+tn3JjmdbGfR4Q="
+      "url": "assets/kit.4f09bd079e221ccf.js",
+      "integrity": "sha256-Twm9B54iHM9c4q/vkAFyKe9bkXC6YYiq7VPyluGqwk4="
     },
     {
-      "url": "assets/personagens.a62cfb32b13d5e22.js",
-      "integrity": "sha256-piz7MrE9XiKeutGDU36kwQ3HZDzyaaKhhCE4RdceYow="
+      "url": "assets/personagens.690b4b87c4760b7d.js",
+      "integrity": "sha256-aQtLh8R2C32Dxi4ViYimmCXJXsurQsi4OQHpziShXKM="
     },
     {
       "url": "assets/qualidade.e44458681dba8a65.js",
@@ -193,20 +193,20 @@
     }
   ],
   "locale": {
-    "url": "assets/idioma.8ee60558b417f99e.js",
-    "integrity": "sha256-juYFWLQX+Z7DFijl44wOeG6NxVC8lA9fNsq0wO0SiBc="
+    "url": "assets/idioma.fba1325248036e07.js",
+    "integrity": "sha256-+6EyUkgDbgckWCRPnAvck4VE+rtu+OL84l9d4IsIIpc="
   },
   "loader": {
     "url": "assets/carregar.efcd434c8e8a0336.js",
     "integrity": "sha256-781DTI6KAzYcKPHlyfucIXne5A9tFxEpY4g+o6uiApQ="
   },
   "game": {
-    "url": "assets/jogo.9d5a62b7d634d438.js",
-    "integrity": "sha256-nVpit9Y01Dg1WRext5wHpHqwpvv+VaRXUywnxB7KflI="
+    "url": "assets/jogo.7f67919f27da54d4.js",
+    "integrity": "sha256-f2eRnyfaVNTzyyiUhzzezlIBJYflmimu2gjjjkKLe+w="
   },
   "css": {
-    "url": "assets/estilo.eacb8c558e0cc062.css",
-    "integrity": "sha256-6suMVY4MwGKf/LFdLjjxX/7ZlTWQRSk1WXwizeQlLQc="
+    "url": "assets/estilo.c216638917dfd8ce.css",
+    "integrity": "sha256-whZjiRff2M5ZyG8odB4D0ArvueuQZIW1WCLjU8wFGzY="
   },
   "relay": {
     "site": "https://gbmlima-bot.github.io/spy/",
@@ -225,28 +225,29 @@
     "rede-ws.d3ee901e9ae0844e.js",
     "peerjs.ad5d8870d1e38991.js",
     "rede.78bd30fe7ca27a53.js",
-    "kit.7fee4ab7a4bfd756.js",
-    "personagens.a62cfb32b13d5e22.js",
+    "kit.4f09bd079e221ccf.js",
+    "personagens.690b4b87c4760b7d.js",
     "qualidade.e44458681dba8a65.js",
     "mapa-0-detalhes.1c900687f753c9ce.js",
-    "mapa-0.3d1a199af78f0759.js",
-    "mapa-1.3544af0b436af27e.js",
-    "mapa-2.56daf91eda9f58d6.js",
-    "mapa-3.b57c86e5a63535ca.js",
-    "mapa-4.4deb49c16e1cb914.js",
-    "mapa-5.a6c13ecd2c5591d6.js",
-    "mapa-6.682474e9b5665613.js",
-    "mapa-7.92b60954036c228d.js",
-    "mapa-8.c6c76248d0fa9a2a.js",
-    "mapa-9.538a1aa42fa4f588.js",
-    "mapa-10.db008695908a88a1.js",
-    "idioma.8ee60558b417f99e.js",
+    "mapa-0.835194d57cf1607f.js",
+    "mapa-1.eb5e8aeaea4d11f8.js",
+    "mapa-2.38b1ea7c2e1f5248.js",
+    "mapa-3.3207cddc2a6623f0.js",
+    "mapa-4.5d8f274f556933c6.js",
+    "mapa-5.fd1d7d1f906bbd63.js",
+    "mapa-6.45ce5729d308d09c.js",
+    "mapa-7.8f8f42a502fcbe7a.js",
+    "mapa-8.29d3d064d9d89a80.js",
+    "mapa-9.743394e1dfb75350.js",
+    "mapa-10.31bfa87a10a75fe4.js",
+    "idioma.fba1325248036e07.js",
     "carregar.efcd434c8e8a0336.js",
     "animacoes.43afaa6cf62e3906.js",
-    "jogo.9d5a62b7d634d438.js",
+    "jogo.7f67919f27da54d4.js",
     "fundo-menu.aa0dcc72b76355c6.jpg",
-    "estilo.eacb8c558e0cc062.css",
+    "estilo.c216638917dfd8ce.css",
     "three-LICENSE.7dddf7c5b8fd10ee.txt",
+    "mediapipe-LICENSE.ce49be3bc220ca65.txt",
     "peerjs-LICENSE.9407807dba7f47a7.txt"
   ]
 }
